@@ -3,60 +3,86 @@ import format from 'date-fns/format'
 import size from 'lodash/size'
 import words from 'lodash/words'
 
-const context = require.context('../blogs/', true, /.+\.md$/)
-
-const getMetadataSectionIndexes = (lines: string[]) => {
-    return lines.reduce((acc: number[], elem: string, i: number) => {
-        if (/^---/.test(elem)) {
-            acc.push(i)
-        }
-        return acc
-    }, [])
-}
-
-const transformToMetadataObject = (metadataLines: string[]) => {
-    let obj: any = {}
-    for (let l of metadataLines) {
-        let keyValue = l.split(': ').map(x => x.trim())
-        obj[keyValue[0]] = keyValue[1]
-    }
-    return obj
-}
-
+const FRONT_MATTER_DELIMITER = /^---\s*$/
+const SNEAKPEEK_LINES = 6
 const WORDS_PER_MINUTE = 200
+
+interface IParsedMarkdown {
+    metadata: { [key: string]: string }
+    body: string
+}
+
+/**
+ * Splits a markdown file into its `---` delimited front matter and the body.
+ * Handles CRLF line endings and values that contain ": " (only the first
+ * colon separates key from value). Files without front matter are treated
+ * as all body.
+ */
+export const parseMarkdown = (raw: string): IParsedMarkdown => {
+    const lines = raw.split(/\r?\n/)
+    const metadata: { [key: string]: string } = {}
+
+    if (!FRONT_MATTER_DELIMITER.test(lines[0] || '')) {
+        return { metadata, body: lines.join('\n') }
+    }
+
+    const end = lines.findIndex((line, i) => i > 0 && FRONT_MATTER_DELIMITER.test(line))
+    if (end === -1) {
+        return { metadata, body: lines.join('\n') }
+    }
+
+    for (const line of lines.slice(1, end)) {
+        const separator = line.indexOf(':')
+        if (separator === -1) {
+            continue
+        }
+        const key = line.slice(0, separator).trim()
+        const value = line.slice(separator + 1).trim()
+        if (key) {
+            metadata[key] = value
+        }
+    }
+
+    return { metadata, body: lines.slice(end + 1).join('\n') }
+}
+
 const calculateReadTime = (str: string): number => size(words(str, /\w+/g)) / WORDS_PER_MINUTE
 
+const toBlog = (raw: string): IBlog => {
+    const { metadata, body } = parseMarkdown(raw)
+
+    return {
+        ...metadata,
+        sneakpeek: body.split('\n').slice(0, SNEAKPEEK_LINES).join('\n'),
+        data: body,
+        readTime: calculateReadTime(body)
+    } as IBlog
+}
+
+const byDateDescending = (a: IBlog, b: IBlog) =>
+    new Date(b.date).getTime() - new Date(a.date).getTime()
+
 export const allBlogs = async (): Promise<IBlog[]> => {
-    const blogs = context.keys().map(context) as any[]
+    // webpack-only API, so resolved lazily to keep this module importable in jest
+    const context = require.context('../blogs/', true, /.+\.md$/)
 
-    const allBlogs: IBlog[] = blogs.map(blog => {
-        const data = blog.default
-        const lines = data.split('\n')
-
-        const indexes = getMetadataSectionIndexes(lines)
-        const metadataLines = lines.slice(indexes[0] + 1, indexes[1])
-        let metadata: any = transformToMetadataObject(metadataLines)
-        metadata['sneakpeek'] = lines.slice(indexes[1] + 1, indexes[1] + 1 + 6).join('\n')
-        metadata['readTime'] = calculateReadTime(lines.slice(indexes[1] + 1).join('\n'))
-
-        return metadata
-    })
-
-    return allBlogs;
+    return context
+        .keys()
+        .map(key => toBlog(context(key).default))
+        .sort(byDateDescending)
 }
 
+/** Resolves to the blog, or `undefined` when no blog exists for the id. */
 export const getBlog = async (id: string): Promise<IBlog | undefined> => {
-    const { default: data } = await import(`../blogs/${id}/index.md`)
-
-    let lines = data.split('\n')
-
-    let indexes = getMetadataSectionIndexes(lines)
-    let metadataLines = lines.slice(indexes[0] + 1, indexes[1])
-    let metadata: any = transformToMetadataObject(metadataLines)
-    metadata['data'] = lines.slice(indexes[1] + 1).join('\n')
-    metadata['readTime'] = calculateReadTime(lines.slice(indexes[1] + 1).join('\n'))
-
-    return metadata;
+    try {
+        const { default: data } = await import(`../blogs/${id}/index.md`)
+        return toBlog(data)
+    } catch (e) {
+        return undefined
+    }
 }
 
-export const dateFormatter = (date: string) => format(new Date(date), 'MMM dd, yyyy')
+export const dateFormatter = (date: string) => {
+    const parsed = new Date(date)
+    return isNaN(parsed.getTime()) ? '' : format(parsed, 'MMM dd, yyyy')
+}

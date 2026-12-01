@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { getBlog, dateFormatter } from '../../util'
 import { IBlog } from '../../util/util.types'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Prism from 'prismjs'
 import Markdown from '../../components/Markdown'
 import styled from 'styled-components'
@@ -28,17 +28,43 @@ const BlogWrapper = styled.div`
 
 const Blog = () => {
     const [blog, setBlog] = useState<IBlog | undefined>()
+    const [status, setStatus] = useState<'loading' | 'ready' | 'notFound'>('loading')
     const { id } = useParams();
 
     useEffect(() => {
-        if (!blog) {
-            getBlog(id).then(setBlog)
+        let cancelled = false
+        setStatus('loading')
+        setBlog(undefined)
+
+        getBlog(id).then(result => {
+            if (cancelled) {
+                return
+            }
+            setBlog(result)
+            setStatus(result ? 'ready' : 'notFound')
+        })
+
+        return () => {
+            cancelled = true
         }
-    }, [blog, id])
+    }, [id])
 
     useEffect(() => {
         Prism.highlightAll()
     })
+
+    if (status === 'notFound') {
+        return (
+            <div>
+                <h1>{'Post not found'}</h1>
+                <p>
+                    {"I couldn't find that post. Try the "}
+                    <Link to="/blogs">{'list of all blogs'}</Link>
+                    {'.'}
+                </p>
+            </div>
+        )
+    }
 
     if (blog == null) {
         return (
