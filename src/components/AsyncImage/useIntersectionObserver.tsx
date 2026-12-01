@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+
 export const useIntersectionObserver = ({
     target,
     onIntesect,
@@ -6,16 +7,21 @@ export const useIntersectionObserver = ({
     rootMargin = "0px"
 }: any) => {
     useEffect(() => {
+        const current = target.current;
+        if (!current) {
+            return;
+        }
+
         const observer = new IntersectionObserver(onIntesect, {
             rootMargin,
             threshold
         });
 
-        const current = target.current;
         observer.observe(current);
 
         return () => {
-            observer.unobserve(current);
+            observer.disconnect();
         };
-    });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [target, threshold, rootMargin]);
 };
