@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { allBlogs, dateFormatter } from '../../util'
 import { IBlog } from '../../util/util.types'
 import ReadTime from '../../components/ReadTime'
-import { Prompt, Output, Cursor } from '../../components/Terminal'
+import { Prompt, Output } from '../../components/Terminal'
 
 const Listing = styled.ul`
     list-style: none;
@@ -76,7 +76,6 @@ const BlogList = () => {
                     ))}
                 </Listing>
             </Output>
-            <Prompt><Cursor /></Prompt>
         </div>
     )
 }

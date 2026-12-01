@@ -1,6 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
-import { Prompt, Cursor } from '../Terminal'
+import { Prompt } from '../Terminal'
 
 const FooterWrapper = styled.footer`
     max-width: 860px;
@@ -19,7 +19,7 @@ const Footer = () => {
     return (
         <FooterWrapper>
             <Prompt>{'echo "Made with 💖 by Vedant"'}</Prompt>
-            <p>{'Made with 💖 by Vedant'} <Cursor /></p>
+            <p>{'Made with 💖 by Vedant'}</p>
         </FooterWrapper>
     )
 }

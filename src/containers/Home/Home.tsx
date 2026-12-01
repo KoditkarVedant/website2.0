@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import map from 'lodash/map'
 import { Link } from 'react-router-dom'
 import SocialLinks from './SocialLinks'
-import { Prompt, Output, Cursor } from '../../components/Terminal'
+import { Prompt, Output } from '../../components/Terminal'
 import { allBlogs } from '../../util'
 import { IBlog } from '../../util/util.types'
 
@@ -75,8 +75,6 @@ const Home = () => {
             </Output>
 
             <SocialLinks />
-
-            <Prompt><Cursor /></Prompt>
         </HomeWrapper>
     )
 }

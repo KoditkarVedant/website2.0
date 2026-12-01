@@ -8,7 +8,7 @@ import styled from 'styled-components'
 import ReadTime from '../../components/ReadTime'
 import AsyncImage from '../../components/AsyncImage'
 import Spiner from '../../components/Spiner'
-import { Prompt, Output, Cursor } from '../../components/Terminal'
+import { Prompt, Output } from '../../components/Terminal'
 import startsWith from 'lodash/startsWith'
 import toLower from 'lodash/toLower'
 
@@ -124,7 +124,6 @@ const Blog = () => {
                 </p>
                 <Markdown source={blog.data} className="markdown-body" renderers={{ image: imageRenderer }} />
             </BlogWrapper>
-            <Prompt><Cursor /></Prompt>
         </div>
     )
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Prompt, Output, Cursor } from '../../components/Terminal'
+import { Prompt, Output } from '../../components/Terminal'
 
 const NotFound = () => {
     const path = window.location.pathname
@@ -20,7 +20,6 @@ const NotFound = () => {
                     {'.'}
                 </p>
             </Output>
-            <Prompt><Cursor /></Prompt>
         </div>
     )
 }
