@@ -1,17 +1,10 @@
-import styled from 'styled-components'
+import React from 'react'
 
-const Spiner = styled.div`
-    width: 64px;
-    height: 64px;
-    background: var(--yellow);
-    border: var(--border);
-    box-shadow: var(--shadow-sm);
-    animation: spin 1s steps(8) infinite;
-
-    @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-`
+/** Loading indicator: a plain status line. */
+const Spiner = () => (
+    <span role="status" style={{ color: 'var(--dim)' }}>
+        {'loading...'}
+    </span>
+)
 
 export default Spiner

@@ -1,83 +1,49 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import map from 'lodash/map'
-import ReactMarkdown from 'react-markdown'
 import { Link } from 'react-router-dom'
 import { allBlogs, dateFormatter } from '../../util'
 import { IBlog } from '../../util/util.types'
 import ReadTime from '../../components/ReadTime'
+import { PathBar } from '../../components/Terminal'
 
-const Blog = styled.article`
-    background: var(--white);
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 20px 24px;
-    transition: transform 0.1s, box-shadow 0.1s;
+const Listing = styled.ul`
+    list-style: none;
+    margin: 0;
+    padding: 0;
 
-    &:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: var(--shadow-lg);
+    li {
+        margin-bottom: 28px;
     }
 
     .blog__title {
-        font-size: 26px;
+        font-size: 20px;
+        font-weight: 700;
         line-height: 1.4;
-        text-decoration: none;
-        background: var(--yellow);
-        padding: 0 6px;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
-    }
-
-    .blog__title:hover {
-        background: var(--pink);
     }
 
     .blog__metadata {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-        font-size: 16px;
-        margin: 12px 0;
+        gap: 0 12px;
+        margin: 2px 0 6px;
+        font-size: 14px;
+        color: var(--dim);
     }
 
     .blog__date {
-        font-family: var(--font-mono);
-        font-weight: 700;
+        color: var(--accent-2);
     }
 
     .blog__description {
-        overflow-wrap: anywhere;
+        margin: 0;
+        color: var(--text);
+        opacity: 0.85;
     }
 
-    .blog__description pre {
-        overflow-x: auto;
+    .blog__description::first-letter {
+        text-transform: uppercase;
     }
-
-    .blog__footer {
-        display: flex;
-        justify-content: flex-end;
-    }
-
-    .blog__link {
-        display: inline-block;
-        text-decoration: none;
-        background: var(--blue);
-        border: var(--border);
-        box-shadow: var(--shadow-sm);
-        padding: 2px 14px;
-    }
-
-    .blog__link:hover {
-        background: var(--green);
-    }
-`
-
-const BlogListWrapper = styled.div`
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
 `
 
 const BlogList = () => {
@@ -90,25 +56,24 @@ const BlogList = () => {
     }, [blogs, setBlogs])
 
     return (
-        <BlogListWrapper>
-            {map(blogs, blog => (
-                <Blog key={blog.id}>
-                    <Link to={`/blogs/${blog.id}`} className="blog__title">{blog.title}</Link>
-                    <p className="blog__metadata">
-                        <span className="blog__date">{dateFormatter(blog.date)}</span>
-                        <ReadTime className="blog__readTime" minutes={blog.readTime} />
-                    </p>
-                    <div className="blog__description markdown-body">
-                        <ReactMarkdown source={blog.sneakpeek} />
-                    </div>
-                    <div className="blog__footer">
-                        <Link to={`/blogs/${blog.id}`} className="blog__link">
-                            {'Continue reading >>'}
-                        </Link>
-                    </div>
-                </Blog>
-            ))}
-        </BlogListWrapper>
+        <div>
+            <PathBar path="/blogs" />
+            <Listing>
+                {map(blogs, blog => (
+                    <li key={blog.id}>
+                        <Link to={`/blogs/${blog.id}`} className="blog__title">{blog.title}</Link>
+                        <p className="blog__metadata">
+                            <span className="blog__date">{dateFormatter(blog.date)}</span>
+                            <span aria-hidden="true">{'·'}</span>
+                            <ReadTime className="blog__readTime" minutes={blog.readTime} />
+                        </p>
+                        {blog.description && (
+                            <p className="blog__description">{blog.description}</p>
+                        )}
+                    </li>
+                ))}
+            </Listing>
+        </div>
     )
 }
 

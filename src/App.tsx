@@ -11,6 +11,7 @@ import {
 } from 'react-router-dom'
 
 import Home from './containers/Home'
+import NotFound from './containers/NotFound'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           <Route path="/" exact component={Home} />
           <Route path="/blogs" exact component={BlogList} />
           <Route path="/blogs/:id" component={Blog} />
+          <Route component={NotFound} />
         </Switch>
       </main>
       <Footer />

@@ -1,20 +1,42 @@
-/* Neobrutalism design tokens */
+/* Terminal design tokens.
+   Dark is the default; the header toggle sets data-theme="light" for a
+   "paper terminal" variant. Colours are muted (no neon) to keep long reading
+   sessions comfortable. */
 :root {
-  --ink: #111111;
-  --paper: #fff4e0;
-  --white: #ffffff;
-  --yellow: #ffd93d;
-  --pink: #ff6b9d;
-  --blue: #6bcbff;
-  --green: #7be495;
+  /* "OpenCode Terminal Mono" palette: warm near-black with a reddish-brown
+     undertone, warm off-white text, Apple HIG semantic colours. The brief's
+     border (rgba(15,0,0,0.12)) is invisible on a dark background, so the
+     dark theme uses a light translucent border instead. */
+  --bg: #201d1d;
+  --surface: #2b2727;
+  --text: #fdfcfc;
+  --dim: #9a9898;
+  --rule: rgba(253, 252, 252, 0.14);
+  --accent: #30d158;
+  --accent-2: #ff9f0a;
+  --link: #3b94ff;
+  --danger: #ff3b30;
+  --radius: 4px;
 
-  --border: 3px solid var(--ink);
-  --shadow: 5px 5px 0 var(--ink);
-  --shadow-sm: 3px 3px 0 var(--ink);
-  --shadow-lg: 8px 8px 0 var(--ink);
+  /* Berkeley Mono is a commercial font and is not bundled; it is used if it
+     is installed, with JetBrains Mono (loaded from Google Fonts) as fallback. */
+  --font-mono: 'Berkeley Mono', 'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, 'Courier New', monospace;
 
-  --font-sans: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'Space Mono', Menlo, Consolas, 'Courier New', monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #fdfcfc;
+  --surface: #f2efef;
+  --text: #201d1d;
+  --dim: #6b6767;
+  --rule: rgba(15, 0, 0, 0.14);
+  --accent: #1c8a3a;
+  --accent-2: #b36a00;
+  --link: #0062cc;
+  --danger: #d12a20;
+
+  color-scheme: light;
 }
 
 *,
@@ -25,14 +47,11 @@
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 1.6;
-  background-color: var(--paper);
-  background-image: radial-gradient(var(--ink) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: -12px -12px;
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.75;
+  background-color: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
