@@ -26,9 +26,8 @@ const HeaderWrapper = styled.header`
     }
 
     .user { color: var(--accent); }
-    .colon { color: var(--dim); }
-    .path { color: var(--link); }
-    .dollar { color: var(--dim); margin-left: 4px; }
+    .at { color: var(--dim); }
+    .host { color: var(--link); }
 
     .App-header-nav {
         list-style: none;
@@ -55,10 +54,9 @@ const Header = () => {
     return (
         <HeaderWrapper>
             <Link to="/" className="App-header-name">
-                <span className="user">{'vedant@victorious-v'}</span>
-                <span className="colon">{':'}</span>
-                <span className="path">{'~'}</span>
-                <span className="dollar">{'$'}</span>
+                <span className="user">{'vedant'}</span>
+                <span className="at">{'@'}</span>
+                <span className="host">{'dev'}</span>
             </Link>
             <ul className="App-header-nav">
                 <li>
