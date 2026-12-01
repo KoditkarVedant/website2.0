@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import map from 'lodash/map'
-import ReactMarkdown from 'react-markdown'
 import { Link } from 'react-router-dom'
 import { allBlogs, dateFormatter } from '../../util'
 import { IBlog } from '../../util/util.types'
 import ReadTime from '../../components/ReadTime'
+import Markdown from '../../components/Markdown'
 
 const Blog = styled.article`
     background: var(--white);
@@ -99,7 +99,7 @@ const BlogList = () => {
                         <ReadTime className="blog__readTime" minutes={blog.readTime} />
                     </p>
                     <div className="blog__description markdown-body">
-                        <ReactMarkdown source={blog.sneakpeek} />
+                        <Markdown source={blog.sneakpeek} />
                     </div>
                     <div className="blog__footer">
                         <Link to={`/blogs/${blog.id}`} className="blog__link">
