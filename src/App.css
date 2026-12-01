@@ -7,8 +7,8 @@ h1, h2, h3, h4 {
 a {
   color: var(--ink);
   font-weight: 700;
-  text-decoration-thickness: 3px;
-  text-decoration-color: var(--pink);
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
   text-underline-offset: 3px;
 }
 
@@ -22,7 +22,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 4px solid var(--blue);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
