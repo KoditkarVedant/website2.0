@@ -1,1 +1,1 @@
-export { Prompt, Output } from './Terminal'
+export { Prompt, Output, PathBar, Label, Window } from './Terminal'

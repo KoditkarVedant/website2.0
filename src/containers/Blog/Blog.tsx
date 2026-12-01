@@ -8,7 +8,7 @@ import styled from 'styled-components'
 import ReadTime from '../../components/ReadTime'
 import AsyncImage from '../../components/AsyncImage'
 import Spiner from '../../components/Spiner'
-import { Prompt, Output } from '../../components/Terminal'
+import { Prompt, Output, PathBar } from '../../components/Terminal'
 import startsWith from 'lodash/startsWith'
 import toLower from 'lodash/toLower'
 
@@ -110,7 +110,7 @@ const Blog = () => {
 
     return (
         <div>
-            <Prompt>{`cat blogs/${id}/index.md`}</Prompt>
+            <PathBar path={`/blogs/${id}`} />
             <BlogWrapper>
                 <h1>{blog.title}</h1>
                 <p className="blog__metadata">

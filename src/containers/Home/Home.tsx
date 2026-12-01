@@ -3,15 +3,23 @@ import styled from 'styled-components'
 import map from 'lodash/map'
 import { Link } from 'react-router-dom'
 import SocialLinks from './SocialLinks'
-import { Prompt, Output } from '../../components/Terminal'
+import { Prompt, Label, Window } from '../../components/Terminal'
 import { allBlogs } from '../../util'
 import { IBlog } from '../../util/util.types'
 
 const HomeWrapper = styled.div`
     .name {
-        margin: 0 0 8px;
+        margin: 8px 0 8px;
         font-size: 32px;
         color: var(--accent);
+    }
+
+    .tagline {
+        margin: 0;
+    }
+
+    p {
+        margin: 0 0 8px;
     }
 
     .recent {
@@ -20,9 +28,8 @@ const HomeWrapper = styled.div`
         padding: 0;
     }
 
-    .recent li::before {
-        content: '- ';
-        color: var(--dim);
+    .recent li {
+        margin-bottom: 4px;
     }
 
     @media only screen and (min-width: 768px) {
@@ -46,33 +53,29 @@ const Home = () => {
 
     return (
         <HomeWrapper>
-            <Prompt>{'whoami'}</Prompt>
-            <Output>
+            <Window title="vedant — zsh">
+                <Prompt>{'whoami'}</Prompt>
                 <h1 className="name">{'Vedant Koditkar'}</h1>
-                <p>{"Hi there 👋 I'm a full stack .Net developer from Pune IN."}</p>
-            </Output>
+                <p className="tagline">{"Hi there 👋 I'm a full stack .Net developer from Pune IN."}</p>
+            </Window>
 
-            <Prompt>{'cat about.txt'}</Prompt>
-            <Output>
-                <p>
-                    {"I write blogs regarding the things that I've learned while working at my job. You can read them "}
-                    <Link to="/blogs">{'here'}</Link>
-                    {'.'}
-                </p>
-                <p>{'You can ask me about .Net Core, DevOps, C#, Docker, ReactJS and Cricket (Sport).'}</p>
-                <p>{'⚡ Fun Fact: I can code'}</p>
-            </Output>
+            <Label>{'about'}</Label>
+            <p>
+                {"I write blogs regarding the things that I've learned while working at my job. You can read them "}
+                <Link to="/blogs">{'here'}</Link>
+                {'.'}
+            </p>
+            <p>{'You can ask me about .Net Core, DevOps, C#, Docker, ReactJS and Cricket (Sport).'}</p>
+            <p>{'⚡ Fun Fact: I can code'}</p>
 
-            <Prompt>{'ls -t blogs/ | head -3'}</Prompt>
-            <Output>
-                <ul className="recent">
-                    {map(blogs.slice(0, 3), blog => (
-                        <li key={blog.id}>
-                            <Link to={`/blogs/${blog.id}`}>{blog.title}</Link>
-                        </li>
-                    ))}
-                </ul>
-            </Output>
+            <Label>{'recent posts'}</Label>
+            <ul className="recent">
+                {map(blogs.slice(0, 3), blog => (
+                    <li key={blog.id}>
+                        <Link to={`/blogs/${blog.id}`}>{blog.title}</Link>
+                    </li>
+                ))}
+            </ul>
 
             <SocialLinks />
         </HomeWrapper>
