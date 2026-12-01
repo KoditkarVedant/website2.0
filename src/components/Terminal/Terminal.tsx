@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 
 const PromptLine = styled.p`
@@ -37,24 +38,58 @@ export const Output = styled.div`
     }
 `
 
-const Bar = styled.div`
+const Bar = styled.nav`
     margin: 0 0 24px;
     font-size: 14px;
     color: var(--dim);
     overflow-wrap: anywhere;
 
-    .bar__tilde {
+    a {
         color: var(--link);
+    }
+
+    .bar__sep {
+        margin: 0 2px;
+    }
+
+    .bar__current {
+        color: var(--dim);
     }
 `
 
-/** Slim title bar that names where you are, like a terminal tab title. */
-export const PathBar = ({ path }: { path: string }) => (
-    <Bar aria-label={`Location: ${path}`}>
-        <span className="bar__tilde">{'~'}</span>
-        {path}
-    </Bar>
-)
+/**
+ * Breadcrumb styled as a path, like a terminal tab title: `~/blogs/my-post`.
+ * Every segment except the last links to its page; the last is the current
+ * page. `path` is the URL path, e.g. "/blogs/my-post".
+ */
+export const PathBar = ({ path }: { path: string }) => {
+    const segments = path.split('/').filter(Boolean)
+
+    return (
+        <Bar aria-label="Breadcrumb">
+            {segments.length === 0 ? (
+                <span className="bar__current" aria-current="page">{'~'}</span>
+            ) : (
+                <Link to="/">{'~'}</Link>
+            )}
+            {segments.map((segment, i) => {
+                const isLast = i === segments.length - 1
+                const to = '/' + segments.slice(0, i + 1).join('/')
+
+                return (
+                    <React.Fragment key={to}>
+                        <span className="bar__sep" aria-hidden="true">{'/'}</span>
+                        {isLast ? (
+                            <span className="bar__current" aria-current="page">{segment}</span>
+                        ) : (
+                            <Link to={to}>{segment}</Link>
+                        )}
+                    </React.Fragment>
+                )
+            })}
+        </Bar>
+    )
+}
 
 const SectionLabel = styled.h2`
     margin: 40px 0 12px;
