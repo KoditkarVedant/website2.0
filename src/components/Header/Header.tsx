@@ -6,51 +6,46 @@ import ThemeToggle from '../ThemeToggle'
 const HeaderWrapper = styled.header`
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
     align-items: center;
     justify-content: space-between;
-    max-width: 960px;
+    gap: 8px 24px;
+    max-width: 860px;
     margin: 0 auto;
-    padding: 24px 12px 0;
+    padding: 24px 20px 12px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 15px;
 
     .App-header-name {
-        font-size: 22px;
+        color: var(--text);
         font-weight: 700;
-        text-decoration: none;
-        background: var(--yellow);
-        border: var(--border);
-        box-shadow: var(--shadow-sm);
-        padding: 4px 14px;
-        transform: rotate(-2deg);
     }
+
+    .App-header-name:hover {
+        text-decoration: none;
+    }
+
+    .user { color: var(--accent); }
+    .colon { color: var(--dim); }
+    .path { color: var(--link); }
+    .dollar { color: var(--dim); margin-left: 4px; }
 
     .App-header-nav {
         list-style: none;
         display: flex;
-        gap: 12px;
+        align-items: center;
+        gap: 20px;
         margin: 0;
         padding: 0;
     }
 
     .App-header-nav a {
-        display: block;
-        padding: 6px 16px;
-        font-size: 18px;
-        text-decoration: none;
-        background: var(--white);
-        border: var(--border);
-        box-shadow: var(--shadow-sm);
-        transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
+        color: var(--dim);
     }
 
     .App-header-nav a:hover,
     .App-header-nav a.active {
-        background: var(--pink);
-    }
-
-    .App-header-nav a:hover {
-        transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0 var(--ink);
+        color: var(--accent);
+        text-decoration: none;
     }
 `
 
@@ -58,17 +53,20 @@ const Header = () => {
     return (
         <HeaderWrapper>
             <Link to="/" className="App-header-name">
-                {'Victorious V'}
+                <span className="user">{'vedant@victorious-v'}</span>
+                <span className="colon">{':'}</span>
+                <span className="path">{'~'}</span>
+                <span className="dollar">{'$'}</span>
             </Link>
             <ul className="App-header-nav">
                 <li>
                     <NavLink to="/blogs">
-                        {'Blogs'}
+                        {'./blogs'}
                     </NavLink>
                 </li>
                 <li>
                     <NavLink to="/" exact>
-                        {'About'}
+                        {'./about'}
                     </NavLink>
                 </li>
                 <li>

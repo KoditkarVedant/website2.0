@@ -12,30 +12,24 @@ const readInitialTheme = (): Theme => {
             return saved
         }
     } catch (e) {
-        // storage can be unavailable (private mode); fall through to system
+        // storage can be unavailable (private mode); use the default
     }
 
-    const prefersDark =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
-    return prefersDark ? 'dark' : 'light'
+    // the terminal look is dark by default
+    return 'dark'
 }
 
 const Button = styled.button`
     font: inherit;
-    font-size: 18px;
-    color: inherit;
+    font-size: 15px;
+    color: var(--dim);
     cursor: pointer;
-    padding: 6px 12px;
-    background: var(--white);
-    border: var(--border);
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
+    padding: 0;
+    background: none;
+    border: none;
 
     &:hover {
-        background: var(--yellow);
-        transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0 var(--ink);
+        color: var(--accent);
     }
 `
 
@@ -65,7 +59,7 @@ export default function ThemeToggle() {
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-            {isDark ? '☀️' : '🌙'}
+            {isDark ? '[light]' : '[dark]'}
         </Button>
     )
 }

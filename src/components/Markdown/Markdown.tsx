@@ -4,74 +4,83 @@ import ReactMarkdown from 'react-markdown'
 
 const MarkdownWrapper = styled.div`
     width: 100%;
-    margin: auto;
-    line-height: 1.7;
-    font-size: 18px;
+    max-width: 72ch;
+    line-height: 1.85;
+    font-size: 16px;
     overflow-wrap: anywhere;
 
-    h2, h3, h4 {
-        margin-top: 1.6em;
+    p {
+        margin: 1.1em 0;
     }
 
-    h2 {
-        display: inline-block;
-        background: var(--yellow);
-        border: var(--border);
-        box-shadow: var(--shadow-sm);
-        padding: 0 12px;
+    h2, h3, h4 {
+        margin: 2em 0 0.6em;
+        color: var(--accent-2);
     }
+
+    h2::before { content: '## '; color: var(--dim); }
+    h3::before { content: '### '; color: var(--dim); }
+    h4::before { content: '#### '; color: var(--dim); }
+
+    h2 { font-size: 20px; }
+    h3 { font-size: 17px; }
+    h4 { font-size: 16px; }
 
     pre {
-        border: var(--border);
-        box-shadow: var(--shadow);
         padding: 16px;
         overflow-x: auto;
         margin: 24px 0;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 1.6;
     }
 
     blockquote {
         margin: 24px 0;
-        padding: 12px 20px;
-        background: var(--blue);
-        border: var(--border);
-        box-shadow: var(--shadow-sm);
+        padding: 0 16px;
+        border-left: 3px solid var(--accent);
+        color: var(--dim);
     }
 
     blockquote p {
-        margin: 0;
+        margin: 12px 0;
     }
 
     table {
         border-collapse: collapse;
         display: block;
         overflow-x: auto;
+        font-size: 14px;
     }
 
     td, th {
-        border: 2px solid var(--ink);
+        border: 1px solid var(--rule);
         padding: 8px 12px;
+        text-align: left;
     }
 
     th {
-        text-align: left;
-        background: var(--yellow);
-    }
-
-    tr:hover td {
-        background: var(--paper);
+        color: var(--accent-2);
     }
 
     code:not([class*="language-"]) {
         padding: 1px 6px;
         font-size: 0.9em;
-        background: var(--yellow);
-        border: 2px solid var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        color: var(--accent-2);
+    }
+
+    ul, ol {
+        padding-left: 1.6em;
     }
 
     img {
         max-width: 100%;
-        border: var(--border);
-        box-shadow: var(--shadow);
+        border: 1px solid var(--rule);
+        border-radius: 4px;
     }
 `
 

@@ -1,66 +1,35 @@
-/* Neobrutalism design tokens */
+/* Terminal design tokens.
+   Dark is the default; the header toggle sets data-theme="light" for a
+   "paper terminal" variant. Colours are muted (no neon) to keep long reading
+   sessions comfortable. */
 :root {
-  /* Soft pastel palette on a warm off-white, with a charcoal-indigo ink */
-  --ink: #34303f;
-  --paper: #f6f1e8;
-  --white: #fffcf6;
-  --yellow: #f4e3b1;
-  --pink: #f1cdd3;
-  --blue: #c4dcea;
-  --green: #cde5cf;
-  --accent: #d38a9b;
-  --focus: #6a9cc4;
+  --bg: #12151a;
+  --surface: #1b2028;
+  --text: #d9d5c7;
+  --dim: #8b919c;
+  --rule: #2c333d;
+  --accent: #8fcf8a;
+  --accent-2: #e3c078;
+  --link: #7fc4d6;
+  --danger: #e07b7b;
 
-  /* Graph-paper grid: fine lines every 24px, a bolder line every 120px */
-  --grid-minor: rgba(52, 48, 63, 0.07);
-  --grid-major: rgba(52, 48, 63, 0.15);
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, 'Courier New', monospace;
 
-  --border: 2px solid var(--ink);
-  --shadow: 4px 4px 0 var(--ink);
-  --shadow-sm: 2px 2px 0 var(--ink);
-  --shadow-lg: 6px 6px 0 var(--ink);
+  color-scheme: dark;
+}
 
-  --font-sans: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'Space Mono', Menlo, Consolas, 'Courier New', monospace;
+:root[data-theme="light"] {
+  --bg: #f5f2ea;
+  --surface: #ebe7db;
+  --text: #2b2d31;
+  --dim: #6b6f78;
+  --rule: #d6d1c2;
+  --accent: #2f7a46;
+  --accent-2: #9a6a12;
+  --link: #1f6f86;
+  --danger: #b03a3a;
 
   color-scheme: light;
-}
-
-/* Dark mode: light ink for text, borders and shadows on a deep indigo
-   background. Colour blocks become deep, muted tones so light text stays
-   readable on them.
-   Applied when the system prefers dark (unless the visitor chose light), or
-   when the visitor chose dark with the header toggle (data-theme="dark"). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ink: #f0ebe0;
-    --paper: #17161d;
-    --white: #23212c;
-    --yellow: #5b4d20;
-    --pink: #5f3445;
-    --blue: #264a5e;
-    --green: #2d4e3a;
-    --accent: #e8a0b0;
-    --focus: #8fbfe8;
-    --grid-minor: rgba(240, 235, 224, 0.06);
-    --grid-major: rgba(240, 235, 224, 0.13);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --ink: #f0ebe0;
-  --paper: #17161d;
-  --white: #23212c;
-  --yellow: #5b4d20;
-  --pink: #5f3445;
-  --blue: #264a5e;
-  --green: #2d4e3a;
-  --accent: #e8a0b0;
-  --focus: #8fbfe8;
-  --grid-minor: rgba(240, 235, 224, 0.06);
-  --grid-major: rgba(240, 235, 224, 0.13);
-  color-scheme: dark;
 }
 
 *,
@@ -71,26 +40,11 @@
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 1.7;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  /* Anchor the grid to the content column: the 936px content area (960px
-     main minus 12px padding each side) starts at 50% - 468px, so a grid
-     line runs along its left and right edges. A percentage position lines up
-     the tile's centre, hence the per-size offsets (T/2 - 468). */
-  background-position:
-    calc(50% - 408px) 0,
-    calc(50% - 408px) 0,
-    calc(50% - 456px) 0,
-    calc(50% - 456px) 0;
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.75;
+  background-color: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

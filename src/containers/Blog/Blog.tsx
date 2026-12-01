@@ -7,53 +7,45 @@ import Markdown from '../../components/Markdown'
 import styled from 'styled-components'
 import ReadTime from '../../components/ReadTime'
 import AsyncImage from '../../components/AsyncImage'
+import Spiner from '../../components/Spiner'
+import { Prompt, Output, Cursor } from '../../components/Terminal'
 import startsWith from 'lodash/startsWith'
 import toLower from 'lodash/toLower'
 
 const BlogWrapper = styled.article`
-    background: var(--white);
-    border: var(--border);
-    box-shadow: var(--shadow-lg);
-    padding: 20px;
+    max-width: 72ch;
 
     h1 {
-        margin-top: 0;
-        font-size: 32px;
+        margin: 0;
+        font-size: 28px;
+        color: var(--accent);
+    }
+
+    h1::before {
+        content: '# ';
+        color: var(--dim);
     }
 
     .blog__metadata {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-        font-size: 16px;
-        margin: 12px 0 24px;
+        gap: 4px 16px;
+        margin: 8px 0 32px;
         padding-bottom: 16px;
-        border-bottom: var(--border);
+        border-bottom: 1px solid var(--rule);
+        font-size: 14px;
+        color: var(--dim);
     }
 
     .blog__date {
-        font-family: var(--font-mono);
-        font-weight: 700;
+        color: var(--accent-2);
     }
 
     @media only screen and (min-width: 768px) {
-        padding: 40px;
-
         h1 {
-            font-size: 44px;
+            font-size: 36px;
         }
     }
-`
-
-const Message = styled.div`
-    background: var(--pink);
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 16px 24px;
-
-    h1 { margin-top: 0; }
-    p { margin: 0; }
 `
 
 const Blog = () => {
@@ -85,22 +77,30 @@ const Blog = () => {
 
     if (status === 'notFound') {
         return (
-            <Message>
-                <h1>{'Post not found'}</h1>
-                <p>
-                    {"I couldn't find that post. Try the "}
-                    <Link to="/blogs">{'list of all blogs'}</Link>
-                    {'.'}
-                </p>
-            </Message>
+            <div>
+                <Prompt>{`cat blogs/${id}/index.md`}</Prompt>
+                <Output>
+                    <p style={{ color: 'var(--danger)' }}>
+                        {`cat: blogs/${id}/index.md: No such file or directory`}
+                    </p>
+                    <p>
+                        {'Try the '}
+                        <Link to="/blogs">{'list of all blogs'}</Link>
+                        {'.'}
+                    </p>
+                </Output>
+            </div>
         )
     }
 
     if (blog == null) {
         return (
-            <Message>
-                <p>{'Loading...'}</p>
-            </Message>
+            <div>
+                <Prompt>{`cat blogs/${id}/index.md`}</Prompt>
+                <Output>
+                    <Spiner />
+                </Output>
+            </div>
         )
     }
 
@@ -114,14 +114,18 @@ const Blog = () => {
     }
 
     return (
-        <BlogWrapper>
-            <h1>{blog.title}</h1>
-            <p className="blog__metadata">
-                <span className="blog__date">{dateFormatter(blog.date)}</span>
-                <ReadTime className="blog__readTime" minutes={blog.readTime} />
-            </p>
-            <Markdown source={blog.data} className="markdown-body" renderers={{ image: imageRenderer }} />
-        </BlogWrapper>
+        <div>
+            <Prompt>{`cat blogs/${id}/index.md`}</Prompt>
+            <BlogWrapper>
+                <h1>{blog.title}</h1>
+                <p className="blog__metadata">
+                    <span className="blog__date">{dateFormatter(blog.date)}</span>
+                    <ReadTime className="blog__readTime" minutes={blog.readTime} />
+                </p>
+                <Markdown source={blog.data} className="markdown-body" renderers={{ image: imageRenderer }} />
+            </BlogWrapper>
+            <Prompt><Cursor /></Prompt>
+        </div>
     )
 }
 

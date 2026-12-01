@@ -1,73 +1,43 @@
 import React from 'react'
-import twitter from './twitter.svg'
-import github from './github.svg'
-import linkedin from './linkedin.svg'
 import styled from 'styled-components'
+import { Prompt, Output } from '../../components/Terminal'
 
-const SocialLinksWrapper = styled.div`
-    .description {
-        display: inline-block;
-        margin: 0 0 16px;
-        font-size: 24px;
-        font-weight: 700;
-        background: var(--pink);
-        border: var(--border);
-        box-shadow: var(--shadow-sm);
-        padding: 0 14px;
-        transform: rotate(-1deg);
-    }
+const Links = styled.ul`
+    list-style: none;
+    margin: 0;
+    padding: 0;
 
-    .social-accounts {
+    li {
         display: flex;
-        flex-wrap: wrap;
         gap: 16px;
     }
 
-    .social-accounts a {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 16px;
-        text-decoration: none;
-        background: var(--white);
-        border: var(--border);
-        box-shadow: var(--shadow);
-        transition: transform 0.1s, box-shadow 0.1s;
-    }
-
-    .social-accounts a:hover {
-        background: var(--yellow);
-        transform: translate(3px, 3px);
-        box-shadow: 2px 2px 0 var(--ink);
-    }
-
-    .social-accounts img {
-        height: 32px;
-        width: 32px;
-        background: #fffcf6;
-        border-radius: 6px;
-        padding: 3px;
+    .key {
+        color: var(--dim);
+        min-width: 10ch;
     }
 `
 
 export default function SocialLinks() {
     return (
-        <SocialLinksWrapper>
-            <p className="description">{"Let's connect"}</p>
-            <div className="social-accounts">
-                <a href="https://github.com/KoditkarVedant" target="_blank" rel="noopener noreferrer">
-                    <img src={github} alt="" />
-                    {'GitHub'}
-                </a>
-                <a href="https://twitter.com/vedantkoditkar" target="_blank" rel="noopener noreferrer">
-                    <img src={twitter} alt="" />
-                    {'Twitter'}
-                </a>
-                <a href="https://www.linkedin.com/in/vedantkoditkar" target="_blank" rel="noopener noreferrer">
-                    <img src={linkedin} alt="" />
-                    {'LinkedIn'}
-                </a>
-            </div>
-        </SocialLinksWrapper>
+        <>
+            <Prompt>{'cat links.txt'}</Prompt>
+            <Output>
+                <Links>
+                    <li>
+                        <span className="key">{'github'}</span>
+                        <a href="https://github.com/KoditkarVedant" target="_blank" rel="noopener noreferrer">{'github.com/KoditkarVedant'}</a>
+                    </li>
+                    <li>
+                        <span className="key">{'twitter'}</span>
+                        <a href="https://twitter.com/vedantkoditkar" target="_blank" rel="noopener noreferrer">{'twitter.com/vedantkoditkar'}</a>
+                    </li>
+                    <li>
+                        <span className="key">{'linkedin'}</span>
+                        <a href="https://www.linkedin.com/in/vedantkoditkar" target="_blank" rel="noopener noreferrer">{'linkedin.com/in/vedantkoditkar'}</a>
+                    </li>
+                </Links>
+            </Output>
+        </>
     )
 }

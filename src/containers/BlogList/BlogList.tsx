@@ -5,79 +5,63 @@ import { Link } from 'react-router-dom'
 import { allBlogs, dateFormatter } from '../../util'
 import { IBlog } from '../../util/util.types'
 import ReadTime from '../../components/ReadTime'
-import Markdown from '../../components/Markdown'
+import { Prompt, Output, Cursor } from '../../components/Terminal'
 
-const Blog = styled.article`
-    background: var(--white);
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 20px 24px;
-    transition: transform 0.1s, box-shadow 0.1s;
+const Listing = styled.ul`
+    list-style: none;
+    margin: 0;
+    padding: 0;
 
-    &:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: var(--shadow-lg);
+    li {
+        margin-bottom: 16px;
+    }
+
+    /* columns: permissions, date, read time, title */
+    .row {
+        display: grid;
+        grid-template-columns: 11ch 13ch 12ch 1fr;
+        gap: 0 20px;
+    }
+
+    .perms {
+        color: var(--dim);
+    }
+
+    .date {
+        color: var(--accent-2);
+    }
+
+    .size {
+        color: var(--dim);
     }
 
     .blog__title {
-        font-size: 26px;
-        line-height: 1.4;
-        text-decoration: none;
-        background: var(--yellow);
-        padding: 0 6px;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
-    }
-
-    .blog__title:hover {
-        background: var(--pink);
-    }
-
-    .blog__metadata {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-        font-size: 16px;
-        margin: 12px 0;
-    }
-
-    .blog__date {
-        font-family: var(--font-mono);
         font-weight: 700;
     }
 
     .blog__description {
-        overflow-wrap: anywhere;
+        margin: 2px 0 0;
+        padding-left: 2ch;
+        color: var(--dim);
     }
 
-    .blog__description pre {
-        overflow-x: auto;
+    .blog__description::before {
+        content: '# ';
     }
 
-    .blog__footer {
-        display: flex;
-        justify-content: flex-end;
-    }
+    @media only screen and (max-width: 720px) {
+        .row {
+            grid-template-columns: auto 1fr;
+        }
 
-    .blog__link {
-        display: inline-block;
-        text-decoration: none;
-        background: var(--blue);
-        border: var(--border);
-        box-shadow: var(--shadow-sm);
-        padding: 2px 14px;
-    }
+        .perms {
+            display: none;
+        }
 
-    .blog__link:hover {
-        background: var(--green);
+        .blog__title {
+            grid-column: 1 / -1;
+        }
     }
-`
-
-const BlogListWrapper = styled.div`
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
 `
 
 const BlogList = () => {
@@ -90,25 +74,28 @@ const BlogList = () => {
     }, [blogs, setBlogs])
 
     return (
-        <BlogListWrapper>
-            {map(blogs, blog => (
-                <Blog key={blog.id}>
-                    <Link to={`/blogs/${blog.id}`} className="blog__title">{blog.title}</Link>
-                    <p className="blog__metadata">
-                        <span className="blog__date">{dateFormatter(blog.date)}</span>
-                        <ReadTime className="blog__readTime" minutes={blog.readTime} />
-                    </p>
-                    <div className="blog__description markdown-body">
-                        <Markdown source={blog.sneakpeek} />
-                    </div>
-                    <div className="blog__footer">
-                        <Link to={`/blogs/${blog.id}`} className="blog__link">
-                            {'Continue reading >>'}
-                        </Link>
-                    </div>
-                </Blog>
-            ))}
-        </BlogListWrapper>
+        <div>
+            <Prompt>{'ls -lt blogs/'}</Prompt>
+            <Output>
+                <p style={{ color: 'var(--dim)' }}>{`total ${blogs.length}`}</p>
+                <Listing>
+                    {map(blogs, blog => (
+                        <li key={blog.id}>
+                            <div className="row">
+                                <span className="perms">{'-rw-r--r--'}</span>
+                                <span className="date">{dateFormatter(blog.date)}</span>
+                                <ReadTime className="size" minutes={blog.readTime} />
+                                <Link to={`/blogs/${blog.id}`} className="blog__title">{blog.title}</Link>
+                            </div>
+                            {blog.description && (
+                                <p className="blog__description">{blog.description}</p>
+                            )}
+                        </li>
+                    ))}
+                </Listing>
+            </Output>
+            <Prompt><Cursor /></Prompt>
+        </div>
     )
 }
 

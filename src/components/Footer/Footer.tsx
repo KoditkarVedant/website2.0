@@ -1,25 +1,25 @@
 import React from 'react'
 import styled from 'styled-components'
+import { Prompt, Cursor } from '../Terminal'
 
 const FooterWrapper = styled.footer`
-    max-width: 960px;
-    margin: 0 auto 32px;
-    padding: 0 12px;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 20px 48px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--dim);
 
-    & > div {
-        text-align: center;
-        font-weight: 700;
-        background: var(--blue);
-        border: var(--border);
-        box-shadow: var(--shadow);
-        padding: 12px;
+    p {
+        margin: 0;
     }
 `
 
 const Footer = () => {
     return (
         <FooterWrapper>
-            <div>{"Made with 💖 by Vedant"}</div>
+            <Prompt>{'echo "Made with 💖 by Vedant"'}</Prompt>
+            <p>{'Made with 💖 by Vedant'} <Cursor /></p>
         </FooterWrapper>
     )
 }

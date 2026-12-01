@@ -1,35 +1,27 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import styled from 'styled-components'
-
-const NotFoundWrapper = styled.div`
-    background: var(--pink);
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 24px;
-
-    h1 {
-        margin: 0 0 8px;
-        font-size: 40px;
-    }
-
-    p {
-        margin: 0;
-    }
-`
+import { Prompt, Output, Cursor } from '../../components/Terminal'
 
 const NotFound = () => {
+    const path = window.location.pathname
+
     return (
-        <NotFoundWrapper>
-            <h1>{'404 - Page not found'}</h1>
-            <p>
-                {"There's nothing at this address. Head back "}
-                <Link to="/">{'home'}</Link>
-                {' or browse the '}
-                <Link to="/blogs">{'blogs'}</Link>
-                {'.'}
-            </p>
-        </NotFoundWrapper>
+        <div>
+            <Prompt>{`cd ${path}`}</Prompt>
+            <Output>
+                <p style={{ color: 'var(--danger)' }}>
+                    {`bash: cd: ${path}: 404 No such file or directory`}
+                </p>
+                <p>
+                    {'Try '}
+                    <Link to="/">{'~'}</Link>
+                    {' or '}
+                    <Link to="/blogs">{'./blogs'}</Link>
+                    {'.'}
+                </p>
+            </Output>
+            <Prompt><Cursor /></Prompt>
+        </div>
     )
 }
 

@@ -4,7 +4,7 @@ import App from './App';
 
 test('renders the home page greeting', () => {
   const { getByText } = render(<App />);
-  expect(getByText(/VEDANT KODITKAR/)).toBeInTheDocument();
+  expect(getByText(/Vedant Koditkar/)).toBeInTheDocument();
 });
 
 test('shows a not found page for unknown routes', () => {
