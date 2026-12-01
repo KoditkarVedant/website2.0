@@ -44,14 +44,9 @@ const SocialLinksWrapper = styled.div`
     .social-accounts img {
         height: 32px;
         width: 32px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        .social-accounts img {
-            background: #fffcf6;
-            border-radius: 6px;
-            padding: 3px;
-        }
+        background: #fffcf6;
+        border-radius: 6px;
+        padding: 3px;
     }
 `
 

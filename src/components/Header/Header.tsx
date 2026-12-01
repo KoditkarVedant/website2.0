@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import styled from 'styled-components'
+import ThemeToggle from '../ThemeToggle'
 
 const HeaderWrapper = styled.header`
     display: flex;
@@ -69,6 +70,9 @@ const Header = () => {
                     <NavLink to="/" exact>
                         {'About'}
                     </NavLink>
+                </li>
+                <li>
+                    <ThemeToggle />
                 </li>
             </ul>
         </HeaderWrapper>
