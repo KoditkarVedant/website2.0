@@ -4,7 +4,7 @@ import styled from 'styled-components'
 const FooterWrapper = styled.footer`
     max-width: 960px;
     margin: 0 auto 32px;
-    padding: 0 16px;
+    padding: 0 12px;
 
     & > div {
         text-align: center;
