@@ -1,53 +1,74 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import styled from 'styled-components'
 
 const HeaderWrapper = styled.header`
-    background-color: transparent;
-    min-height: 10vh;
-    color: #1f1f1f;
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 0 50px;
+    flex-wrap: wrap;
+    gap: 16px;
     align-items: center;
-    z-index: 1;
-  
-    & a {
+    justify-content: space-between;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 0;
+
+    .App-header-name {
+        font-size: 22px;
+        font-weight: 700;
         text-decoration: none;
-        color: #f2f2f2;
+        background: var(--yellow);
+        border: var(--border);
+        box-shadow: var(--shadow-sm);
+        padding: 4px 14px;
+        transform: rotate(-2deg);
     }
 
-    & > .App-header-nav {
+    .App-header-nav {
         list-style: none;
         display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
     }
-    
-    & > .App-header-nav > li > a {
-        padding: .4rem .6rem;
-        font-size: 20px;
+
+    .App-header-nav a {
+        display: block;
+        padding: 6px 16px;
+        font-size: 18px;
+        text-decoration: none;
+        background: var(--white);
+        border: var(--border);
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
     }
-    
-    & > .App-header-name {
-        font-weight: 500;
+
+    .App-header-nav a:hover,
+    .App-header-nav a.active {
+        background: var(--pink);
+    }
+
+    .App-header-nav a:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--ink);
     }
 `
 
 const Header = () => {
     return (
         <HeaderWrapper>
+            <Link to="/" className="App-header-name">
+                {'Victorious V'}
+            </Link>
             <ul className="App-header-nav">
                 <li>
-                    <Link to="/blogs">
+                    <NavLink to="/blogs">
                         {'Blogs'}
-                    </Link>
+                    </NavLink>
                 </li>
                 <li>
-                    <Link to="/">
+                    <NavLink to="/" exact>
                         {'About'}
-                    </Link>
+                    </NavLink>
                 </li>
             </ul>
         </HeaderWrapper>
