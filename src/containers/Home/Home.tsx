@@ -4,110 +4,86 @@ import { Link } from 'react-router-dom'
 import SocialLinks from './SocialLinks'
 
 const HomeWrapper = styled.div`
-    opacity: 0.9;
-    min-height: 80vh;
-
     display: flex;
     flex-direction: column;
+    gap: 32px;
 
-    & > .greet {
-        font-style: italic;
-        font-size: 24px;
-        text-align: center;
-
-        & > .author {
-            display: block;
-            font-size: 28px;
-            text-shadow: 2px 2px #ff624d;
-        }
-
-        & > .pronounce {
-            font-size: 28px;
-        }
+    .hero {
+        margin: 0;
+        background: var(--yellow);
+        border: var(--border);
+        box-shadow: var(--shadow-lg);
+        padding: 24px;
+        font-size: 28px;
     }
 
-    & > .intro {
-        font-size: 16px;
-        font-style: italic;
-        text-align: center;
-
-        & > p {
-            margin-bottom: 10px;
-        }
+    .author {
+        display: block;
+        margin-top: 8px;
+        font-size: 40px;
+        line-height: 1;
+        word-break: break-word;
     }
-    
-    /* Small devices (portrait tablets and large phones, 600px and up) */
+
+    .intro {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .card {
+        border: var(--border);
+        box-shadow: var(--shadow);
+        padding: 16px 20px;
+        background: var(--white);
+    }
+
+    .card p {
+        margin: 0;
+    }
+
+    .card--pink { background: var(--pink); }
+    .card--blue { background: var(--blue); }
+    .card--green { background: var(--green); }
+
     @media only screen and (min-width: 600px) {
-        & > .greet {
-            font-size: 24px;
-    
-            & > .author {
-                font-size: 32px;
-                text-shadow: 2px 2px #ff624d;
-            }
-        }
-    
-        & > .intro {
-            font-size: 24px;
-        }
+        .hero { font-size: 36px; }
+        .author { font-size: 56px; }
     }
-      
-    /* Medium devices (landscape tablets, 768px and up) */
+
     @media only screen and (min-width: 768px) {
-
-        & > .greet {
-            font-size: 32px;
-
-            & > .author {
-                font-size: 64px;
-                text-shadow: 3px 3px #ff624d;
-            }
-        }
-
-        & > .intro {
-            font-size: 24px;
-        }
-    }
-
-    /* Large devices (laptops/desktops, 992px and up) */
-    @media only screen and (min-width: 992px) {
-        & > .greet {
-            font-size: 58px;
-
-            & > .author {
-                font-size: 78px;
-                text-shadow: 5px 5px #ff624d;
-            }
-        }
-
-        & > .intro {
-            font-size: 30px;
-
-            & > p {
-                margin-bottom: 10px;
-            }
-        }
+        .hero { padding: 40px; font-size: 40px; }
+        .author { font-size: 72px; }
+        .intro { grid-template-columns: repeat(2, 1fr); }
     }
 `
 
 const Home = () => {
     return (
         <HomeWrapper>
-            <h1 className="greet">
+            <h1 className="hero">
                 {"Hi there 👋, I'm "}
                 <span className="author">
                     {"VEDANT KODITKAR"}
                 </span>
             </h1>
             <div className="intro">
-                <p>{"I'm a full stack .Net developer from Pune IN."}</p>
-                <p>
-                    {"I write blogs regarding the things that I've learned while working at my job. You can access them "}
-                    <Link to={"/blogs"}>{"here"}</Link>
-                    {"."}
-                </p>
-                <p>{"You can ask me about .Net Core, DevOps, C#, Docker, ReactJS and Cricket (Sport)."}</p>
-                <p>{"⚡ Fun Fact: I can code"}</p>
+                <div className="card card--pink">
+                    <p>{"I'm a full stack .Net developer from Pune IN."}</p>
+                </div>
+                <div className="card card--blue">
+                    <p>
+                        {"I write blogs regarding the things that I've learned while working at my job. You can access them "}
+                        <Link to={"/blogs"}>{"here"}</Link>
+                        {"."}
+                    </p>
+                </div>
+                <div className="card">
+                    <p>{"You can ask me about .Net Core, DevOps, C#, Docker, ReactJS and Cricket (Sport)."}</p>
+                </div>
+                <div className="card card--green">
+                    <p>{"⚡ Fun Fact: I can code"}</p>
+                </div>
             </div>
             <SocialLinks />
         </HomeWrapper>

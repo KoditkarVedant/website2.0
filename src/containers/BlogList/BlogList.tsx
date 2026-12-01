@@ -7,52 +7,79 @@ import { allBlogs, dateFormatter } from '../../util'
 import { IBlog } from '../../util/util.types'
 import ReadTime from '../../components/ReadTime'
 
-const Blog = styled.div`
-    margin-bottom: 20px;
-    font-size: 18px;
+const Blog = styled.article`
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    transition: transform 0.1s, box-shadow 0.1s;
 
-    .blog__title {
-        font-size: 24px;
-        text-decoration: none;
+    &:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: var(--shadow-lg);
     }
 
-    .blog__link {
-        display: flex;
-        justify-content: flex-end;
+    .blog__title {
+        font-size: 26px;
+        line-height: 1.4;
+        text-decoration: none;
+        background: var(--yellow);
+        padding: 0 6px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+
+    .blog__title:hover {
+        background: var(--pink);
     }
 
     .blog__metadata {
         display: flex;
-        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
         font-size: 16px;
-
-        & > * {
-            margin: 0 8px;
-        }
-
-        & > :first-child {
-            margin-left: 0;
-        }
+        margin: 12px 0;
     }
 
-    /* Small devices (portrait tablets and large phones, 600px and up) */
-    @media only screen and (min-width: 600px) {
-    }
-      
-    /* Medium devices (landscape tablets, 768px and up) */
-    @media only screen and (min-width: 768px) {
+    .blog__date {
+        font-family: var(--font-mono);
+        font-weight: 700;
     }
 
-    /* Large devices (laptops/desktops, 992px and up) */
-    @media only screen and (min-width: 992px) {
+    .blog__description {
+        overflow-wrap: anywhere;
+    }
+
+    .blog__description pre {
+        overflow-x: auto;
+    }
+
+    .blog__footer {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .blog__link {
+        display: inline-block;
+        text-decoration: none;
+        background: var(--blue);
+        border: var(--border);
+        box-shadow: var(--shadow-sm);
+        padding: 2px 14px;
+    }
+
+    .blog__link:hover {
+        background: var(--green);
     }
 `
 
 const BlogListWrapper = styled.div`
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
+    gap: 32px;
 `
+
 const BlogList = () => {
     const [blogs, setBlogs] = useState<IBlog[]>([])
 
@@ -74,14 +101,15 @@ const BlogList = () => {
                     <div className="blog__description markdown-body">
                         <ReactMarkdown source={blog.sneakpeek} />
                     </div>
-                    <Link to={`/blogs/${blog.id}`} className="blog__link">
-                        {'Continue reading >>'}
-                    </Link>
+                    <div className="blog__footer">
+                        <Link to={`/blogs/${blog.id}`} className="blog__link">
+                            {'Continue reading >>'}
+                        </Link>
+                    </div>
                 </Blog>
             ))}
         </BlogListWrapper>
     )
 }
-
 
 export default BlogList
