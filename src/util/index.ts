@@ -46,6 +46,30 @@ export const parseMarkdown = (raw: string): IParsedMarkdown => {
     return { metadata, body: lines.slice(end + 1).join('\n') }
 }
 
+const MORE_MARKER = '<!-- more -->'
+
+/**
+ * Builds the preview shown on the blog list. An explicit `<!-- more -->`
+ * marker wins; otherwise the first few lines are used. A preview is never
+ * cut inside a fenced code block, which would leave it unterminated.
+ */
+export const makeSneakpeek = (body: string): string => {
+    const markerAt = body.indexOf(MORE_MARKER)
+    if (markerAt !== -1) {
+        return body.slice(0, markerAt).trim()
+    }
+
+    const lines = body.split('\n').slice(0, SNEAKPEEK_LINES)
+    const fences = lines.reduce((acc: number[], line, i) => (/^\s*```/.test(line) ? acc.concat(i) : acc), [])
+
+    // an odd number of fences means the last one is still open
+    if (fences.length % 2 === 1) {
+        return lines.slice(0, fences[fences.length - 1]).join('\n').trim()
+    }
+
+    return lines.join('\n').trim()
+}
+
 const calculateReadTime = (str: string): number => size(words(str, /\w+/g)) / WORDS_PER_MINUTE
 
 const toBlog = (raw: string): IBlog => {
@@ -53,7 +77,7 @@ const toBlog = (raw: string): IBlog => {
 
     return {
         ...metadata,
-        sneakpeek: body.split('\n').slice(0, SNEAKPEEK_LINES).join('\n'),
+        sneakpeek: makeSneakpeek(body),
         data: body,
         readTime: calculateReadTime(body)
     } as IBlog

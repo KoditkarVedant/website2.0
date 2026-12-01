@@ -26,7 +26,7 @@ const AsyncImage = ({ src, alt, ...rest }: AsyncImageProps) => {
     return (
         <div ref={ref}>
             {isVisible && (
-                <ProgressiveImage src={src} placeholder="" delay={1000}>
+                <ProgressiveImage src={src} placeholder="">
                     {(src: string, loading: boolean) => {
                         return loading
                             ? (
