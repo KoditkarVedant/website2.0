@@ -19,14 +19,16 @@
   --font-sans: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Space Mono', Menlo, Consolas, 'Courier New', monospace;
 
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 /* Dark mode: light ink for text, borders and shadows on a deep indigo
    background. Colour blocks become deep, muted tones so light text stays
-   readable on them. */
+   readable on them.
+   Applied when the system prefers dark (unless the visitor chose light), or
+   when the visitor chose dark with the header toggle (data-theme="dark"). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ink: #f0ebe0;
     --paper: #17161d;
     --white: #23212c;
@@ -36,7 +38,21 @@
     --green: #2d4e3a;
     --accent: #e8a0b0;
     --focus: #8fbfe8;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --ink: #f0ebe0;
+  --paper: #17161d;
+  --white: #23212c;
+  --yellow: #5b4d20;
+  --pink: #5f3445;
+  --blue: #264a5e;
+  --green: #2d4e3a;
+  --accent: #e8a0b0;
+  --focus: #8fbfe8;
+  color-scheme: dark;
 }
 
 *,
