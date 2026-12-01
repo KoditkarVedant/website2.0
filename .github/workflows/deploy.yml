@@ -15,15 +15,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 16
-          cache: yarn
+          cache: npm
 
-      - run: yarn install --frozen-lockfile
+      - run: npm ci
 
-      - run: yarn test --watchAll=false
+      - run: npm test -- --watchAll=false
         env:
           CI: true
 
-      - run: yarn build
+      - run: npm run build
 
       - uses: actions/upload-artifact@v4
         with:
