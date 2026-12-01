@@ -3,31 +3,38 @@
    "paper terminal" variant. Colours are muted (no neon) to keep long reading
    sessions comfortable. */
 :root {
-  --bg: #12151a;
-  --surface: #1b2028;
-  --text: #d9d5c7;
-  --dim: #8b919c;
-  --rule: #2c333d;
-  --accent: #8fcf8a;
-  --accent-2: #e3c078;
-  --link: #7fc4d6;
-  --danger: #e07b7b;
+  /* "OpenCode Terminal Mono" palette: warm near-black with a reddish-brown
+     undertone, warm off-white text, Apple HIG semantic colours. The brief's
+     border (rgba(15,0,0,0.12)) is invisible on a dark background, so the
+     dark theme uses a light translucent border instead. */
+  --bg: #201d1d;
+  --surface: #2b2727;
+  --text: #fdfcfc;
+  --dim: #9a9898;
+  --rule: rgba(253, 252, 252, 0.14);
+  --accent: #30d158;
+  --accent-2: #ff9f0a;
+  --link: #3b94ff;
+  --danger: #ff3b30;
+  --radius: 4px;
 
-  --font-mono: 'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, 'Courier New', monospace;
+  /* Berkeley Mono is a commercial font and is not bundled; it is used if it
+     is installed, with JetBrains Mono (loaded from Google Fonts) as fallback. */
+  --font-mono: 'Berkeley Mono', 'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, 'Courier New', monospace;
 
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #f5f2ea;
-  --surface: #ebe7db;
-  --text: #2b2d31;
-  --dim: #6b6f78;
-  --rule: #d6d1c2;
-  --accent: #2f7a46;
-  --accent-2: #9a6a12;
-  --link: #1f6f86;
-  --danger: #b03a3a;
+  --bg: #fdfcfc;
+  --surface: #f2efef;
+  --text: #201d1d;
+  --dim: #6b6767;
+  --rule: rgba(15, 0, 0, 0.14);
+  --accent: #1c8a3a;
+  --accent-2: #b36a00;
+  --link: #0062cc;
+  --danger: #d12a20;
 
   color-scheme: light;
 }

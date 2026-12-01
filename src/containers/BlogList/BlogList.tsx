@@ -13,54 +13,36 @@ const Listing = styled.ul`
     padding: 0;
 
     li {
-        margin-bottom: 16px;
-    }
-
-    /* columns: permissions, date, read time, title */
-    .row {
-        display: grid;
-        grid-template-columns: 11ch 13ch 12ch 1fr;
-        gap: 0 20px;
-    }
-
-    .perms {
-        color: var(--dim);
-    }
-
-    .date {
-        color: var(--accent-2);
-    }
-
-    .size {
-        color: var(--dim);
+        margin-bottom: 28px;
     }
 
     .blog__title {
+        font-size: 20px;
         font-weight: 700;
+        line-height: 1.4;
     }
 
-    .blog__description {
-        margin: 2px 0 0;
-        padding-left: 2ch;
+    .blog__metadata {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 12px;
+        margin: 2px 0 6px;
+        font-size: 14px;
         color: var(--dim);
     }
 
-    .blog__description::before {
-        content: '# ';
+    .blog__date {
+        color: var(--accent-2);
     }
 
-    @media only screen and (max-width: 720px) {
-        .row {
-            grid-template-columns: auto 1fr;
-        }
+    .blog__description {
+        margin: 0;
+        color: var(--text);
+        opacity: 0.85;
+    }
 
-        .perms {
-            display: none;
-        }
-
-        .blog__title {
-            grid-column: 1 / -1;
-        }
+    .blog__description::first-letter {
+        text-transform: uppercase;
     }
 `
 
@@ -75,18 +57,18 @@ const BlogList = () => {
 
     return (
         <div>
-            <Prompt>{'ls -lt blogs/'}</Prompt>
+            <Prompt>{'ls blogs/'}</Prompt>
             <Output>
-                <p style={{ color: 'var(--dim)' }}>{`total ${blogs.length}`}</p>
+                <p style={{ color: 'var(--dim)' }}>{`${blogs.length} posts, newest first`}</p>
                 <Listing>
                     {map(blogs, blog => (
                         <li key={blog.id}>
-                            <div className="row">
-                                <span className="perms">{'-rw-r--r--'}</span>
-                                <span className="date">{dateFormatter(blog.date)}</span>
-                                <ReadTime className="size" minutes={blog.readTime} />
-                                <Link to={`/blogs/${blog.id}`} className="blog__title">{blog.title}</Link>
-                            </div>
+                            <Link to={`/blogs/${blog.id}`} className="blog__title">{blog.title}</Link>
+                            <p className="blog__metadata">
+                                <span className="blog__date">{dateFormatter(blog.date)}</span>
+                                <span aria-hidden="true">{'·'}</span>
+                                <ReadTime className="blog__readTime" minutes={blog.readTime} />
+                            </p>
                             {blog.description && (
                                 <p className="blog__description">{blog.description}</p>
                             )}

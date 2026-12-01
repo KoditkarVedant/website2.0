@@ -18,6 +18,7 @@ const HeaderWrapper = styled.header`
     .App-header-name {
         color: var(--text);
         font-weight: 700;
+        text-decoration: none;
     }
 
     .App-header-name:hover {
@@ -40,6 +41,7 @@ const HeaderWrapper = styled.header`
 
     .App-header-nav a {
         color: var(--dim);
+        text-decoration: none;
     }
 
     .App-header-nav a:hover,
