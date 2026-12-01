@@ -16,6 +16,6 @@ This project uses `react-scripts` 3 (webpack 4), which does not run on Node 17+ 
 
 ```
 fnm use    # or: nvm use
-yarn install
-yarn start
+npm ci
+npm start
 ```
