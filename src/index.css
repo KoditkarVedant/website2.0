@@ -81,6 +81,15 @@ body {
     linear-gradient(var(--grid-minor) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  /* Anchor the grid to the content column: the 936px content area (960px
+     main minus 12px padding each side) starts at 50% - 468px, so a grid
+     line runs along its left and right edges. A percentage position lines up
+     the tile's centre, hence the per-size offsets (T/2 - 468). */
+  background-position:
+    calc(50% - 408px) 0,
+    calc(50% - 408px) 0,
+    calc(50% - 456px) 0,
+    calc(50% - 456px) 0;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

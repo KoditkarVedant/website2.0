@@ -11,7 +11,7 @@ const HeaderWrapper = styled.header`
     justify-content: space-between;
     max-width: 960px;
     margin: 0 auto;
-    padding: 24px 16px 0;
+    padding: 24px 12px 0;
 
     .App-header-name {
         font-size: 22px;
