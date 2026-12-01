@@ -1,4 +1,4 @@
-import { parseMarkdown, dateFormatter } from './index'
+import { parseMarkdown, dateFormatter, makeSneakpeek } from './index'
 
 describe('parseMarkdown', () => {
     it('parses front matter and body', () => {
@@ -28,5 +28,25 @@ describe('parseMarkdown', () => {
 describe('dateFormatter', () => {
     it('returns an empty string for invalid dates', () => {
         expect(dateFormatter('not a date')).toBe('')
+    })
+})
+
+describe('makeSneakpeek', () => {
+    it('takes the first lines of a short post', () => {
+        expect(makeSneakpeek('a\nb\nc')).toBe('a\nb\nc')
+    })
+
+    it('stops at an explicit more marker', () => {
+        expect(makeSneakpeek('intro\n\n<!-- more -->\nrest')).toBe('intro')
+    })
+
+    it('does not cut inside a fenced code block', () => {
+        const body = 'text\n\n```js\nconst a = 1\nconst b = 2\nconst c = 3\nconst d = 4\n```'
+        expect(makeSneakpeek(body)).toBe('text')
+    })
+
+    it('keeps a code block that closes inside the preview', () => {
+        const body = '```js\nx\n```\nafter'
+        expect(makeSneakpeek(body)).toBe('```js\nx\n```\nafter')
     })
 })
