@@ -18,10 +18,6 @@ const MarkdownWrapper = styled.div`
         color: var(--accent-2);
     }
 
-    h2::before { content: '## '; color: var(--dim); }
-    h3::before { content: '### '; color: var(--dim); }
-    h4::before { content: '#### '; color: var(--dim); }
-
     h2 { font-size: 20px; }
     h3 { font-size: 17px; }
     h4 { font-size: 16px; }

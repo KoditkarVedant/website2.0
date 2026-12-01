@@ -21,11 +21,6 @@ const BlogWrapper = styled.article`
         color: var(--accent);
     }
 
-    h1::before {
-        content: '# ';
-        color: var(--dim);
-    }
-
     .blog__metadata {
         display: flex;
         flex-wrap: wrap;
