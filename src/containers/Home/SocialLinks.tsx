@@ -45,6 +45,14 @@ const SocialLinksWrapper = styled.div`
         height: 32px;
         width: 32px;
     }
+
+    @media (prefers-color-scheme: dark) {
+        .social-accounts img {
+            background: #fffcf6;
+            border-radius: 6px;
+            padding: 3px;
+        }
+    }
 `
 
 export default function SocialLinks() {
