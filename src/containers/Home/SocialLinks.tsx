@@ -5,52 +5,45 @@ import linkedin from './linkedin.svg'
 import styled from 'styled-components'
 
 const SocialLinksWrapper = styled.div`
-    font-size: 20px;
-    text-align: center;
-
-    & > .description {
-        margin-bottom: 16px;
+    .description {
+        display: inline-block;
+        margin: 0 0 16px;
+        font-size: 24px;
+        font-weight: 700;
+        background: var(--pink);
+        border: var(--border);
+        box-shadow: var(--shadow-sm);
+        padding: 0 14px;
+        transform: rotate(-1deg);
     }
 
-    & > .social-accounts {
+    .social-accounts {
         display: flex;
-        justify-content: center;
-
-        a {
-            margin: 0 16px;
-
-            img {
-                height: 24px;
-                width: 24px;
-            }
-        }
+        flex-wrap: wrap;
+        gap: 16px;
     }
 
-    /* Small devices (portrait tablets and large phones, 600px and up) */
-    @media only screen and (min-width: 600px) {
-    }
-      
-    /* Medium devices (landscape tablets, 768px and up) */
-    @media only screen and (min-width: 768px) {
-        font-size: 28px;
-
-        & > .social-accounts {
-            display: flex;
-            justify-content: center;
-    
-            a {
-                margin: 0 16px;
-    
-                img {
-                    height: 48px;
-                    width: 48px;
-                }
-            }
-        }
+    .social-accounts a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        text-decoration: none;
+        background: var(--white);
+        border: var(--border);
+        box-shadow: var(--shadow);
+        transition: transform 0.1s, box-shadow 0.1s;
     }
 
-    /* Large devices (laptops/desktops, 992px and up) */
-    @media only screen and (min-width: 992px) {
+    .social-accounts a:hover {
+        background: var(--yellow);
+        transform: translate(3px, 3px);
+        box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .social-accounts img {
+        height: 32px;
+        width: 32px;
     }
 `
 
@@ -60,13 +53,16 @@ export default function SocialLinks() {
             <p className="description">{"Let's connect"}</p>
             <div className="social-accounts">
                 <a href="https://github.com/KoditkarVedant" target="_blank" rel="noopener noreferrer">
-                    <img src={github} alt="github" />
+                    <img src={github} alt="" />
+                    {'GitHub'}
                 </a>
                 <a href="https://twitter.com/vedantkoditkar" target="_blank" rel="noopener noreferrer">
-                    <img src={twitter} alt="twitter" />
+                    <img src={twitter} alt="" />
+                    {'Twitter'}
                 </a>
                 <a href="https://www.linkedin.com/in/vedantkoditkar" target="_blank" rel="noopener noreferrer">
-                    <img src={linkedin} alt="linkedin" />
+                    <img src={linkedin} alt="" />
+                    {'LinkedIn'}
                 </a>
             </div>
         </SocialLinksWrapper>
