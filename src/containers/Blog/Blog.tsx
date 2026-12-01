@@ -10,20 +10,50 @@ import AsyncImage from '../../components/AsyncImage'
 import startsWith from 'lodash/startsWith'
 import toLower from 'lodash/toLower'
 
-const BlogWrapper = styled.div`
+const BlogWrapper = styled.article`
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow-lg);
+    padding: 20px;
+
+    h1 {
+        margin-top: 0;
+        font-size: 32px;
+    }
+
     .blog__metadata {
         display: flex;
-        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
         font-size: 16px;
+        margin: 12px 0 24px;
+        padding-bottom: 16px;
+        border-bottom: var(--border);
+    }
 
-        & > * {
-            margin: 0 8px;
-        }
+    .blog__date {
+        font-family: var(--font-mono);
+        font-weight: 700;
+    }
 
-        & > :first-child {
-            margin-left: 0;
+    @media only screen and (min-width: 768px) {
+        padding: 40px;
+
+        h1 {
+            font-size: 44px;
         }
     }
+`
+
+const Message = styled.div`
+    background: var(--pink);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 16px 24px;
+
+    h1 { margin-top: 0; }
+    p { margin: 0; }
 `
 
 const Blog = () => {
@@ -55,20 +85,22 @@ const Blog = () => {
 
     if (status === 'notFound') {
         return (
-            <div>
+            <Message>
                 <h1>{'Post not found'}</h1>
                 <p>
                     {"I couldn't find that post. Try the "}
                     <Link to="/blogs">{'list of all blogs'}</Link>
                     {'.'}
                 </p>
-            </div>
+            </Message>
         )
     }
 
     if (blog == null) {
         return (
-            <p>{'Loading...'}</p>
+            <Message>
+                <p>{'Loading...'}</p>
+            </Message>
         )
     }
 

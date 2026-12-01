@@ -3,46 +3,75 @@ import styled from 'styled-components'
 import ReactMarkdown from 'react-markdown'
 
 const MarkdownWrapper = styled.div`
-    color: #dfdfdf;
     width: 100%;
     margin: auto;
-    line-height: 160%;
+    line-height: 1.7;
     font-size: 18px;
+    overflow-wrap: anywhere;
+
+    h2, h3, h4 {
+        margin-top: 1.6em;
+    }
+
+    h2 {
+        display: inline-block;
+        background: var(--yellow);
+        border: var(--border);
+        box-shadow: var(--shadow-sm);
+        padding: 0 12px;
+    }
 
     pre {
-        background: #111;
+        border: var(--border);
+        box-shadow: var(--shadow);
+        padding: 16px;
+        overflow-x: auto;
+        margin: 24px 0;
     }
 
     blockquote {
-        margin: 0 auto;
-        padding: 1em;
-        border-left: 5px solid #a6dcef;
-        background-color: rgb(166, 220, 239, 0.2);
+        margin: 24px 0;
+        padding: 12px 20px;
+        background: var(--blue);
+        border: var(--border);
+        box-shadow: var(--shadow-sm);
+    }
+
+    blockquote p {
+        margin: 0;
+    }
+
+    table {
+        border-collapse: collapse;
+        display: block;
+        overflow-x: auto;
     }
 
     td, th {
-        border: 1px solid #ddd;
-        padding: 8px;
+        border: 2px solid var(--ink);
+        padding: 8px 12px;
     }
-    
-    tr:hover {
-        background-color: #ddd;
-        color: #1f1f1f;
-    }
-    
+
     th {
-        padding-top: 12px;
-        padding-bottom: 12px;
         text-align: left;
+        background: var(--yellow);
+    }
+
+    tr:hover td {
+        background: var(--paper);
     }
 
     code:not([class*="language-"]) {
-        padding: 0 5px;
-        background-color: rgb(166, 220, 239, 0.2);
+        padding: 1px 6px;
+        font-size: 0.9em;
+        background: var(--yellow);
+        border: 2px solid var(--ink);
     }
-    
+
     img {
-        max-width: 100%
+        max-width: 100%;
+        border: var(--border);
+        box-shadow: var(--shadow);
     }
 `
 
